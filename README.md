@@ -16,7 +16,7 @@ Users answer a short quiz about their home (house type, light, space, how often 
 - Plant search with filters (category, light, water, growth rate, house type)
 - Favourites, side-by-side comparison of up to 5 plants, and a saved garden
 - Ratings and reviews on each plant
-- FloraBot, a chatbot that answers plant care questions (Groq API, Llama 3.3)
+- FloraBot, a chatbot that answers plant care questions (Groq API, gpt-oss-20b)
 
 ## Tech stack
 
@@ -25,7 +25,7 @@ Users answer a short quiz about their home (house type, light, space, how often 
 | Website | PHP, MySQL, Bootstrap 5 |
 | Data pipeline | Python, pdfplumber, pandas, scikit-learn |
 | Recommendation research | Python, scikit-learn (cosine similarity, KNN), Jupyter |
-| Chatbot | Groq API (`llama-3.3-70b-versatile`) |
+| Chatbot | Groq API (`openai/gpt-oss-20b`) |
 
 ## How the recommendations work
 

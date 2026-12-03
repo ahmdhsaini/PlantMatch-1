@@ -19,7 +19,7 @@ It has three major parts:
 | Web app (public + logged-in user area) | PHP (procedural, mysqli/PDO), Bootstrap 5, Bootstrap Icons | `*.php`, `css/styles.css`, `js/scripts.js`, `assets/` |
 | Data pipeline (PDF → cleaned → encoded CSV) | Python, pdfplumber, pandas, scikit-learn | `convert_plants.py`, `data_preprocessing.ipynb`, `*.csv` |
 | Recommendation model training / evaluation | Python, pandas, scikit-learn (cosine similarity, KNN), SQLAlchemy | `Traindata.ipynb`, `hybrid.ipynb`, `collaborative_filtering.ipynb`, `recommend.py`, `plantmatch_hybrid_model.pkl`, `*.png` |
-| Chatbot "FloraBot" | PHP + Groq API (OpenAI-compatible), model `llama-3.3-70b-versatile` | `chatbot_backend.php`, `chatbot_ui.php` |
+| Chatbot "FloraBot" | PHP + Groq API (OpenAI-compatible), model `openai/gpt-oss-20b` | `chatbot_backend.php`, `chatbot_ui.php` |
 
 - Domain context: dataset comes from a Singapore flora PDF (`488 page dataset.pdf`, column
   "Lifespan (in Singapore)"); house types are Malaysian-style (High-rise, Landed
@@ -101,7 +101,7 @@ scanning **every row of `users`** and matching any column to the session usernam
 - `chatbot_backend.php` — no login required. Keeps last 14 messages in
   `$_SESSION['chatbot_history']`. Loads the **first 30 plants** (`LIMIT 30`) from the plant
   table, converts numeric features to words, builds a system prompt for "FloraBot", calls
-  `https://api.groq.com/openai/v1/chat/completions` (model `llama-3.3-70b-versatile`,
+  `https://api.groq.com/openai/v1/chat/completions` (model `openai/gpt-oss-20b`,
   temperature 0.5, max_tokens 300). Returns `{reply}` or `{error}`.
   The API key `GROK_API_KEY` is read from `config.php` (git-ignored; template `config.example.php`).
 
